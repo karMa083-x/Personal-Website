@@ -5,13 +5,21 @@
     <p class="eyebrow">ECE 1100 · Discovery Project</p>
     <h3 id="discovery-title">STM32 Temperature and Humidity Monitor</h3>
 
-    <ul>
-      <li><strong>Idea.</strong> Measure room temperature and humidity on a small device.</li>
-      <li><strong>Build.</strong> STM32F103C8T6, AHT20 and OLED, programmed in C with STM32CubeIDE.</li>
-      <li><strong>Result.</strong> The OLED showed 24.4 °C and 44.6% RH after an ST-Link setup issue.</li>
-      <li><strong>Skills.</strong> I²C sensor reads, display formatting and embedded debugging.</li>
-      <li><strong>Next step.</strong> Log readings and test a moving average to explore sensor data processing.</li>
-    </ul>
+    <h4>Starting idea</h4>
+    <p>I wanted to build a small device that measures room temperature and humidity and shows both readings on its own screen. This let me explore how sensor data is collected before it reaches an analysis tool.</p>
+
+    <h4>How I built it</h4>
+    <p>I wrote the firmware in C using STM32CubeIDE. The STM32F103C8T6 reads the onboard AHT20 over I²C, formats each measurement to one decimal place, and updates the OLED before waiting one second for the next cycle.</p>
+
+    <h4>Results and challenges</h4>
+    <p>The prototype displayed 24.4 °C and 44.6% relative humidity in the demo. During setup, an ST-Link server error taught me to check communication between CubeIDE and the board before debugging the sensor or display.</p>
+
+    <h4>ECE skills</h4>
+    <p>I practiced configuring microcontroller peripherals, working with a sensor driver, and formatting measurements for the OLED. I also learned to troubleshoot the programming connection, sensor reads, and display output separately.</p>
+
+    <h4>Reflection and next steps</h4>
+    <p>This project strengthened my interest in sensing for Robotics and in working with measurements over time in Signal Processing. Next, I would log readings and test how a moving average affects both stability and response time.</p>
+
     <details>
       <summary>Read the full project write-up</summary>
       <h4>Starting idea</h4>

@@ -20,6 +20,30 @@
     <h4>Reflection and next steps</h4>
     <p>This project strengthened my interest in sensing for Robotics and in working with measurements over time in Signal Processing. Next, I would log readings and test how a moving average affects both stability and response time.</p>
 
+    <details style="margin-block:1rem">
+      <summary><strong>View the C firmware excerpt</strong></summary>
+      <p>The main loop in <code>main.c</code> reads both AHT20 measurements, formats them to one decimal place, updates the OLED, and waits one second.</p>
+      <pre style="padding:1rem;border:1px solid var(--border);border-radius:.65rem;background:#191326;white-space:pre-wrap;overflow-wrap:anywhere"><code class="language-c">while (1)
+{
+    AHT20_Measure();
+    temperature = AHT20_Temperature();
+    humidity = AHT20_Humidity();
+
+    OLED_NewFrame();
+
+    OLED_DrawImage(15, 0, &amp;TemperatureImg, OLED_COLOR_NORMAL);
+    sprintf(message, "%.1f", temperature);
+    OLED_PrintString(45, 8, message, &amp;font16x16, OLED_COLOR_NORMAL);
+
+    OLED_DrawImage(15, 32, &amp;HumidityImg, OLED_COLOR_NORMAL);
+    sprintf(message, "%.1f%%", humidity);
+    OLED_PrintString(45, 40, message, &amp;font16x16, OLED_COLOR_NORMAL);
+
+    OLED_ShowFrame();
+    HAL_Delay(1000);
+}</code></pre>
+    </details>
+
     <details>
       <summary>Read the full project write-up</summary>
       <h4>Starting idea</h4>
